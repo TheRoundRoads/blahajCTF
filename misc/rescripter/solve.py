@@ -79,7 +79,7 @@ def dfs(cur, dest, points, path):
 
 
 def main():
-    p = remote("misc-rescripter.chals.blahaj.sg", 28447)
+    p = remote("misc-rescripter.quals.blahaj.sg", 28447)
     contents = p.recvuntil(b"You have 5 seconds").decode().split("\n")
     start = parse(contents)
 
@@ -88,5 +88,4 @@ def main():
     print(p.recv())
     p.interactive()
 
-# contents = open("out1.txt", "r").read().split("\n")
 main()
