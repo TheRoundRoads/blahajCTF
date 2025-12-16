@@ -14,3 +14,5 @@ A single funtime function (`funtime_12` in the example) calls the `get_flag` fun
 So we can sort of map this as a maze/graph problem. Each node is represented by (function_number, w), and each edge is represented by the outgoing function calls.
 
 The solve script can be found in `solve.py`.
+
+Flag: `blahaj{D0_Y0U_l1K3_9R4Ph_7h30RY?_1_l1k3_9R4ph_7H30ry!}`
