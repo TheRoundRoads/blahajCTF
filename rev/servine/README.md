@@ -23,9 +23,9 @@ In `decompiled.py` we can see there are 5 main operations:
 
 Looking at the custom functions defined `vine_whip` and `leech_seed`, we see that these are just rotate-left and rotate-right functions respectively. So to reverse `vine_whip` we can just call `leech_seed`
 
-Most of the functions can be reversed directly other than multiply, because some information is lost. For this, we need to use z3.
+Another thing to take note is that the random operations must be done in order! So we need to generate the numbers in the order: **xor, multiply, add, shuffle** and store the results somewhere.
 
-Another thing to take note is that the random numbers must be done in order! So we need to generate them in the order: **xor, multiply, add, shuffle** and store the results somewhere.
+Most of the functions can be reversed directly other than multiply, because some information is lost. For this, we need to use z3.
 
 Since multiply is not one-to-one, we can iterate through the different possibilities using a technique called "model blocking", which means adding a constraint after checking the solution so that we avoid it when solving again.
 ```py
