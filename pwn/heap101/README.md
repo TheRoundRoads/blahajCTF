@@ -23,7 +23,7 @@ What time is it?
 [5] Just give up
 ```
 
-For this challenge, we are given standard CRUD operations, as well as 2 additional operations "give up" which calls puts and goodbye which calls puts(goodbye_msg).
+For this challenge, we are given standard CRUD operations, as well as exit operations `puts(goodbye_msg)` and `goodbye(goodbye_msg)`.
 - Create: Allocate chunks of maximum size 0x40
 - Update: Edit first 8 bytes of chunk
 - Delete: Frees, but doesn't set pointer to NULL.
@@ -31,7 +31,7 @@ For this challenge, we are given standard CRUD operations, as well as 2 addition
 
 There is a clear **UAF** vulnerability in option 3, which doesn't set the pointer to NULL after freeing. This means we can both read and edit the chunk.
 
-Another feature used is safe linking, which is done using:
+Another protection used is safe linking, which is done using:
 ```c
 #define PROTECT_PTR(pos, ptr) \
   ((__typeof (ptr)) ((((size_t) pos) >> 12) ^ ((size_t) ptr)))
@@ -56,7 +56,8 @@ First we need to leak libc address. However in the standard options 1-4, there i
 2. Invalid option. This calls `goodbye(goodbye_msg)`. `goodbye` is a pointer to an address `leave` which again points to `puts`.
 
 The second option is useful! Because if we overwrite the address of `leave` with `main`, we can loop back to `main`!
-Furthermore, at the start of `main`, it calls `puts(entry_msg)`. So if we overwrite `entry_msg` to point to a GOT entry like puts, we can get libc leak!
+
+Furthermore, at the start of `main`, it calls `puts(entry_msg)`. We can overwrite `entry_msg` to point to a GOT entry like puts, which gives us  libc leak!
 
 After getting libc leak, we are done. We just need to do our writes and trigger option 5.
 Flag: `blahaj{T1m3_d03sn7_3x1s7_y37_1t_c0n7r0l5_u5_4nyw4y_0ae81abd2f}`

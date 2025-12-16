@@ -25,7 +25,7 @@ WHAT IS YOUR CHOICE >
 
 Here is what each of the options do:
 1. Malloc an account with 0 <= idx < 8. Checks if account is deleted before creating. [**C**reate]
-2. Frees existing account and sets deleted attribute to 0. Checks idx < 8. Prints the account's principal and interest asking the user if they want to free. [**R**ead/**D**elete]
+2. Frees existing account and sets deleted attribute to `true`. Checks idx < 8. Prints the account's principal and interest, and confirms if the user wants to free. [**R**ead/**D**elete]
 3. Edit an account's interest (bytes 8-15) [**U**pdate]
 4. Edit the first 8 bytes of `investment`, then exits the program with segfault (`puts(NULL)`)
 5. Edit all account's principal (bytes 0-7) by multiplying with interest [**U**pdate]
@@ -111,6 +111,7 @@ Now we just need to change the first 8 bytes of `accounts[3]` to `puts@GOT`, the
 In fact, we can change the first 8 bytes of an account to whatever we want as long as it is non-zero. 
 1. Use Python's `struct.unpack` function convert `old` and `new` principal values to `double`. 
 2. Compute `interest = new / old`. 
-3. Trigger option 5 to change the value.
+3. Edit interest using option 3
+4. Trigger option 5 to change the value.
 
 After making the changes, we trigger the oneshot and get the flag: `blahaj{we're_not_staying_afloat_we're_going_bankrupt}`
