@@ -58,7 +58,7 @@ def parse(code):
 
         idx += 1
 
-    return get_func_num(code[idx + 2])
+    return get_func_num(code[idx + 2])  # get first funtime function
 
 def dfs(cur, dest, points, path):
     # base case
